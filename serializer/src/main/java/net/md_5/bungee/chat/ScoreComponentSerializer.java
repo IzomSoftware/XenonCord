@@ -42,6 +42,11 @@ public class ScoreComponentSerializer extends BaseComponentSerializer implements
     public JsonElement serialize(ScoreComponent component, Type type, JsonSerializationContext context) {
         JsonObject root = new JsonObject();
         serialize(root, component, context);
+        if ( serializer.getVersion() == ChatVersion.V1_21_5 )
+        {
+            root.addProperty( "text", component.getValue() );
+            return root;
+        }
         JsonObject json = new JsonObject();
         json.addProperty("name", component.getName());
         json.addProperty("objective", component.getObjective());
